@@ -16,7 +16,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap'
+          href: 'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap'
         },
         {
           rel: 'stylesheet',
@@ -26,12 +26,28 @@ export default defineNuxtConfig({
     }
   },
   modules: ['@nuxtjs/tailwindcss', 'shadcn-nuxt', '@pinia/nuxt', '@nuxtjs/i18n', '@solar-icons/nuxt'],
+  ssr: true,
+  nitro: {
+    prerender: {
+      routes: ['/login']
+    }
+  },
+  router: {
+    options: {
+      strict: false
+    }
+  },
+  experimental: {
+    payloadExtraction: false
+  },
   tailwindcss: {
     config: {
       theme: {
         extend: {
           fontFamily: {
             'ibm-arabic': ['IBM Plex Sans Arabic', 'sans-serif'],
+            'sans': ['IBM Plex Sans Arabic', 'sans-serif'],
+            'default': ['IBM Plex Sans Arabic', 'sans-serif'],
           },
           fontSize: {
             '8': '8px',
@@ -88,6 +104,7 @@ export default defineNuxtConfig({
             
             'gradient-55': 'var(--gradient-55)',
             'gradient-purple-blue': 'var(--gradient-purple-blue)',
+            'main-gradient': 'var(--main-gradient)',
           }
         },
       },
